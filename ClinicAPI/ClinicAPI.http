@@ -1,6 +1,28 @@
-@ClinicAPI_HostAddress = http://localhost:5156
+### Get all appointments
+GET http://localhost:5156/api/appointments
 
-GET {{ClinicAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+### Get appointments filtered
+GET http://localhost:5156/api/appointments?status=Scheduled
 
-###
+### Get one appointment
+GET http://localhost:5156/api/appointments/1
+
+### Get non-existing (should return 404)
+GET http://localhost:5156/api/appointments/999
+
+### Create appointment
+POST http://localhost:5156/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2026-06-20T10:30:00",
+  "reason": "Control visit"
+}
+
+### Delete appointment
+DELETE http://localhost:5156/api/appointments/1
+
+### Try to delete completed appointment (should return 409)
+DELETE http://localhost:5156/api/appointments/4
